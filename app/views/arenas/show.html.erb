@@ -1,0 +1,10 @@
+<p style="color: green"><%= notice %></p>
+
+<%= render @arena %>
+
+<div>
+  <%= link_to "Edit this arena", edit_arena_path(@arena) %> |
+  <%= link_to "Back to arenas", arenas_path %>
+
+  <%= button_to "Destroy this arena", @arena, method: :delete %>
+</div>

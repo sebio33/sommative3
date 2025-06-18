@@ -1,0 +1,33 @@
+<h1>Stat Lines</h1>
+
+<table>
+  <thead>
+    <tr>
+      <th>Player</th>
+      <th>Game</th>
+      <th>Points</th>
+      <th>Assists</th>
+      <th>Rebounds</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <% @stat_lines.each do |stat_line| %>
+      <tr>
+        <td><%= stat_line.player.name %></td>
+        <td><%= stat_line.game.id %></td>
+        <td><%= stat_line.points %></td>
+        <td><%= stat_line.assists %></td>
+        <td><%= stat_line.rebounds %></td>
+        <td>
+          <%= link_to 'Show', stat_line %> |
+          <%= link_to 'Edit', edit_stat_line_path(stat_line) %> |
+          <%= link_to 'Delete', stat_line, method: :delete, data: { confirm: 'Are you sure?' } %>
+        </td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>
+
+<%= link_to 'New Stat Line', new_stat_line_path %>

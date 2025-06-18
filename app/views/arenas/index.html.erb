@@ -1,0 +1,16 @@
+<p style="color: green"><%= notice %></p>
+
+<% content_for :title, "Arenas" %>
+
+<h1>Arenas</h1>
+
+<div id="arenas">
+  <% @arenas.each do |arena| %>
+    <%= render arena %>
+    <p>
+      <%= link_to "Show this arena", arena %>
+    </p>
+  <% end %>
+</div>
+
+<%= link_to "New arena", new_arena_path %>

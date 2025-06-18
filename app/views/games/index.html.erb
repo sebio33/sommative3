@@ -1,0 +1,16 @@
+<div class="container">
+  <h1>Games</h1>
+
+  <% @games.each do |game| %>
+    <div class="card">
+      <p><strong>Date:</strong> <%= game.date %></p>
+      <p><strong>Location:</strong> <%= game.location %></p>
+      <p><strong>Home Team:</strong> <%= game.home_team.name if game.home_team %></p>
+      <p><strong>Away Team:</strong> <%= game.away_team.name if game.away_team %></p>
+
+      <%= link_to "Show", game, class: "button" %>
+    </div>
+  <% end %>
+
+  <%= link_to "New Game", new_game_path, class: "button" %>
+</div>

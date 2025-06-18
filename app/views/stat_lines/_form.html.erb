@@ -1,0 +1,42 @@
+<%= form_with(model: stat_line, local: true) do |form| %>
+  <% if stat_line.errors.any? %>
+    <div id="error_explanation">
+      <h2><%= pluralize(stat_line.errors.count, "error") %> prohibited this stat line from being saved:</h2>
+
+      <ul>
+        <% stat_line.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div>
+    <%= form.label :player_id %><br>
+    <%= form.collection_select :player_id, Player.all, :id, :name %>
+  </div>
+
+  <div>
+    <%= form.label :game_id %><br>
+    <%= form.collection_select :game_id, Game.all, :id, :id %>
+  </div>
+
+  <div>
+    <%= form.label :points %><br>
+    <%= form.number_field :points %>
+  </div>
+
+  <div>
+    <%= form.label :assists %><br>
+    <%= form.number_field :assists %>
+  </div>
+
+  <div>
+    <%= form.label :rebounds %><br>
+    <%= form.number_field :rebounds %>
+  </div>
+
+  <div>
+    <%= form.submit %>
+  </div>
+<% end %>

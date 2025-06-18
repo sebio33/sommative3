@@ -1,0 +1,16 @@
+<p style="color: green"><%= notice %></p>
+
+<% content_for :title, "Referees" %>
+
+<h1>Referees</h1>
+
+<div id="referees">
+  <% @referees.each do |referee| %>
+    <%= render referee %>
+    <p>
+      <%= link_to "Show this referee", referee %>
+    </p>
+  <% end %>
+</div>
+
+<%= link_to "New referee", new_referee_path %>

@@ -1,0 +1,10 @@
+<p style="color: green"><%= notice %></p>
+
+<%= render @referee %>
+
+<div>
+  <%= link_to "Edit this referee", edit_referee_path(@referee) %> |
+  <%= link_to "Back to referees", referees_path %>
+
+  <%= button_to "Destroy this referee", @referee, method: :delete %>
+</div>

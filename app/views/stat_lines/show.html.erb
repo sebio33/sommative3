@@ -1,0 +1,10 @@
+<h1>Stat Line</h1>
+
+<p><strong>Player:</strong> <%= @stat_line.player.name %></p>
+<p><strong>Game ID:</strong> <%= @stat_line.game.id %></p>
+<p><strong>Points:</strong> <%= @stat_line.points %></p>
+<p><strong>Assists:</strong> <%= @stat_line.assists %></p>
+<p><strong>Rebounds:</strong> <%= @stat_line.rebounds %></p>
+
+<%= link_to 'Edit', edit_stat_line_path(@stat_line) %> |
+<%= link_to 'Back', stat_lines_path %>

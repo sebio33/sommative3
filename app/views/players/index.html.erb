@@ -1,0 +1,31 @@
+<% content_for :title, "Players" %>
+
+<div class="container">
+  <h1>Players</h1>
+
+  <% @players.each do |player| %>
+    <div class="card">
+      <p><strong>Name:</strong> <%= player.name %></p>
+      <p><strong>Position:</strong> <%= player.position %></p>
+      <p><strong>Age:</strong> <%= player.age %></p>
+      <p><strong>Number:</strong> <%= player.number %></p>
+      <p><strong>Nationality:</strong> <%= player.nationality %></p>
+      <p><strong>Team:</strong> <%= player.team.name if player.team %></p>
+      <h2>Player Points Comparison</h2>
+
+<%= column_chart @players.map { |p| [p.name, p.stat_lines.sum(:points)] }, height: "400px", colors: ["#3366CC"] %>
+
+<h2>Player Assists Comparison</h2>
+
+<%= column_chart @players.map { |p| [p.name, p.stat_lines.sum(:assists)] }, height: "400px", colors: ["#DC3912"] %>
+
+<h2>Player Rebounds Comparison</h2>
+
+<%= column_chart @players.map { |p| [p.name, p.stat_lines.sum(:rebounds)] }, height: "400px", colors: ["#109618"] %>
+
+      <%= link_to "Show", player, class: "button" %>
+    </div>
+  <% end %>
+
+  <%= link_to "New Player", new_player_path, class: "button" %>
+</div>

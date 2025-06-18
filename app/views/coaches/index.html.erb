@@ -1,0 +1,16 @@
+<div class="container">
+  <h1>Coaches</h1>
+
+  <% @coaches.each do |coach| %>
+    <div class="card">
+      <p><strong>Name:</strong> <%= coach.name %></p>
+      <p><strong>Experience:</strong> <%= coach.experience %> years</p>
+      <p><strong>Specialty:</strong> <%= coach.specialty %></p>
+      <p><strong>Team:</strong> <%= coach.team.name if coach.team %></p>
+
+      <%= link_to "Show", coach, class: "button" %>
+    </div>
+  <% end %>
+
+  <%= link_to "New Coach", new_coach_path, class: "button" %>
+</div>

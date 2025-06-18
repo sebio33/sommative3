@@ -1,0 +1,12 @@
+<% content_for :title, "Editing referee" %>
+
+<h1>Editing referee</h1>
+
+<%= render "form", referee: @referee %>
+
+<br>
+
+<div>
+  <%= link_to "Show this referee", @referee %> |
+  <%= link_to "Back to referees", referees_path %>
+</div>

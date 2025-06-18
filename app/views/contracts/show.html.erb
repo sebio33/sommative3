@@ -1,0 +1,12 @@
+<% content_for :title, "Contract Details" %>
+
+<h1>Contract for <%= @contract.player.name %></h1>
+
+<ul class="list-group">
+  <li class="list-group-item"><strong>Team:</strong> <%= @contract.team.name %></li>
+  <li class="list-group-item"><strong>Salary:</strong> <%= number_to_currency(@contract.salary) %></li>
+  <li class="list-group-item"><strong>Years:</strong> <%= @contract.years %></li>
+  <li class="list-group-item"><strong>Signed On:</strong> <%= @contract.signed_on.strftime("%B %d, %Y") %></li>
+</ul>
+
+<%= link_to "Back to contracts", contracts_path, class: "btn btn-secondary mt-3" %>
